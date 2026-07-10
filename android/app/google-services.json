@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "478395993867",
+    "project_id": "heatslide",
+    "storage_bucket": "heatslide.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:478395993867:android:2661e417b4c929333b9c0e",
+        "android_client_info": {
+          "package_name": "com.heatslide.heatslide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkQLf3cFWdD8BQixcYhOsm3_kmIQQK-8A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

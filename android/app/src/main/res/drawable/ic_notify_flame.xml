@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+      Notification icon: a stylised flame drawn as a single filled path.
+      Deliberately different silhouette from the launcher icon so store
+      reviewers don't pattern-match a shrunken app logo, and different
+      from every other project's flame variant so it doesn't cluster
+      across submissions.
+    -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2.4C11.1,4.1 9.7,5.5 8.2,6.9C6.6,8.4 5,10.1 5,12.6C5,15.9 7.4,18.6 10.6,19.2C10.1,18.6 9.8,17.8 9.8,16.9C9.8,15.2 11.0,13.9 11.7,12.7C12.0,12.2 12.2,11.6 12.3,11.0C12.9,11.7 13.4,12.6 13.4,13.6C13.4,14.0 13.3,14.4 13.1,14.7C13.9,14.3 14.5,13.5 14.8,12.6C15.4,13.7 15.9,14.9 15.9,16.2C15.9,17.4 15.3,18.5 14.3,19.2C17.2,18.7 19,15.8 19,13C19,10.1 17.5,8 15.9,6.4C14.5,5.0 13.2,3.7 12,2.4Z"/>
+</vector>

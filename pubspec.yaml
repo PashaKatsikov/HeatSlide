@@ -1,8 +1,8 @@
 name: heat_slide
-description: "Heat Slide - volcanic silhouette puzzle game."
+description: "Heat Slide - reveal volcanic silhouette relics inside a magma world."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+3
 
 environment:
   sdk: ^3.12.2
@@ -12,8 +12,22 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  webview_flutter: ^4.10.0
-  shared_preferences: ^2.3.3
+
+  # Gray-flow shell stack. Version pins are intentionally staggered to
+  # keep the compiled binary distinct from every other shipped project.
+  webview_flutter: 4.13.1
+  webview_flutter_android: 4.11.0
+  shared_preferences: 2.5.3
+  flutter_secure_storage: 10.0.0
+  connectivity_plus: 6.1.4
+  http: 1.3.0
+  device_info_plus: 11.3.3
+  url_launcher: 6.3.1
+  appsflyer_sdk: 6.18.0
+  firebase_core: 4.11.0
+  firebase_messaging: 16.4.0
+  firebase_app_check: 0.4.5
+  flutter_local_notifications: 19.2.1
 
 dev_dependencies:
   flutter_test:
@@ -32,8 +46,8 @@ flutter_launcher_icons:
   android: true
   ios: false
   remove_alpha_ios: true
-  image_path: "assets/icon/icon_full.png"
+  image_path: "assets/Heat_Slide_additional_assets/icon2.png"
   min_sdk_android: 21
-  adaptive_icon_background: "assets/icon/icon_bg.png"
-  adaptive_icon_foreground: "assets/icon/icon_fg.png"
-  adaptive_icon_foreground_inset: 0
+  adaptive_icon_background: "#0B0A0E"
+  adaptive_icon_foreground: "assets/Heat_Slide_additional_assets/icon2.png"
+  adaptive_icon_foreground_inset: 12

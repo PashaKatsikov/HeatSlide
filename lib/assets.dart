@@ -6,15 +6,32 @@ class A {
   static const String _game = 'assets/Heat_Slide_gameplay_assets';
 
   static const String logo = '$_add/Game_Name.webp';
+
+  // Loading / gray-shell backgrounds
   static const String verticalLoading = '$_add/Vertical_Loading_Screen.webp';
   static const String horizontalLoading = '$_add/Horizontal_Loading_Screen.webp';
   static const String verticalNoWifi = '$_add/Vertical_Nowifi_Screen.webp';
   static const String horizontalNoWifi = '$_add/Horizontal_Nowifi_Screen.webp';
+  static const String verticalNotifications =
+      '$_add/Vertical_Notifications_Screen.webp';
+  static const String horizontalNotifications =
+      '$_add/Horizontal_Notifications_Screen.webp';
 
   static const List<String> backgrounds = [
     '$_game/bg1_asset.webp',
     '$_game/bg2_asset.webp',
     '$_game/bg3_asset.webp',
+  ];
+
+  /// Full list of assets to precache during the loading screen.
+  static const List<String> shellArt = <String>[
+    logo,
+    verticalLoading,
+    horizontalLoading,
+    verticalNoWifi,
+    horizontalNoWifi,
+    verticalNotifications,
+    horizontalNotifications,
   ];
 }
 
