@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../assets.dart';
+import '../bridge/insight.dart';
 import '../storage.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -42,6 +43,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    Insight.screen('game');
+    Insight.tag('level', '$_level');
     _floatCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),

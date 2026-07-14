@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../assets.dart';
+import '../bridge/insight.dart';
 import '../relay/config.dart';
 import '../relay/magma_vault.dart';
 import '../relay/beacon_hub.dart';
@@ -24,7 +25,7 @@ import 'portal_stage.dart';
 // bottom center of the raw screen, matching the artwork's central card.
 // ============================================================
 
-class PushFlare extends StatelessWidget {
+class PushFlare extends StatefulWidget {
   const PushFlare({
     super.key,
     required this.vault,
@@ -38,16 +39,32 @@ class PushFlare extends StatelessWidget {
   final PulseGuard pulse;
   final String destination;
 
+  @override
+  State<PushFlare> createState() => _PushFlareState();
+}
+
+class _PushFlareState extends State<PushFlare> {
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('push_invite');
+  }
+
   Future<void> _accept(BuildContext context) async {
-    final bool granted = await beacon.requestSystemPermission();
+    Insight.event('push_invite_accept');
+    final bool granted = await widget.beacon.requestSystemPermission();
+    Insight.tag('notif_permission', granted ? 'granted' : 'denied');
+    Insight.event(granted ? 'push_granted' : 'push_denied');
     if (!granted) {
-      await vault.writeInviteCooldown(_cooldownTarget());
+      await widget.vault.writeInviteCooldown(_cooldownTarget());
     }
     if (context.mounted) _forward(context);
   }
 
   Future<void> _skip(BuildContext context) async {
-    await vault.writeInviteCooldown(_cooldownTarget());
+    Insight.event('push_invite_skip');
+    Insight.tag('notif_permission', 'skipped');
+    await widget.vault.writeInviteCooldown(_cooldownTarget());
     if (context.mounted) _forward(context);
   }
 
@@ -59,10 +76,10 @@ class PushFlare extends StatelessWidget {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => PortalStage(
-          destination: destination,
-          vault: vault,
-          beacon: beacon,
-          pulse: pulse,
+          destination: widget.destination,
+          vault: widget.vault,
+          beacon: widget.beacon,
+          pulse: widget.pulse,
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../assets.dart';
+import '../bridge/insight.dart';
 import '../storage.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -23,6 +24,7 @@ class _MenuScreenState extends State<MenuScreen> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
+    Insight.screen('menu');
     _floatCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),

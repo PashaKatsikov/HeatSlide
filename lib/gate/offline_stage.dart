@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../assets.dart';
+import '../bridge/insight.dart';
 import 'lava_pill.dart';
 
 // ============================================================
@@ -32,7 +33,14 @@ class OfflineStage extends StatefulWidget {
 class _OfflineStageState extends State<OfflineStage> {
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    Insight.screen('offline');
+  }
+
   Future<void> _retry() async {
+    Insight.event('offline_retry');
     if (_busy) return;
     setState(() => _busy = true);
     // Small delay so the spinner state is perceptible; also gives the

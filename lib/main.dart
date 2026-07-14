@@ -1,9 +1,11 @@
+import 'package:clarity_flutter/clarity_flutter.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'bridge/insight.dart';
 import 'gate/forge_gate.dart';
 import 'relay/beacon_hub.dart';
 import 'relay/forge_client.dart';
@@ -77,12 +79,15 @@ Future<void> main() async {
   final RelayGate gate = RelayGate(vault);
   final BeaconHub beacon = BeaconHub(vault);
 
-  runApp(HeatSlideApp(
-    vault: vault,
-    pulse: pulse,
-    herald: herald,
-    gate: gate,
-    beacon: beacon,
+  runApp(ClarityWidget(
+    clarityConfig: Insight.config,
+    app: HeatSlideApp(
+      vault: vault,
+      pulse: pulse,
+      herald: herald,
+      gate: gate,
+      beacon: beacon,
+    ),
   ));
 }
 

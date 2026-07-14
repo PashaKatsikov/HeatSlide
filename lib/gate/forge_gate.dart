@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../assets.dart';
+import '../bridge/insight.dart';
 import '../relay/beacon_hub.dart';
 import '../relay/magma_vault.dart';
 import '../relay/pulse_guard.dart';
@@ -74,6 +75,7 @@ class _ForgeGateState extends State<ForgeGate>
       duration: const Duration(milliseconds: 1200),
     )..repeat();
     widget.beacon.onTokenRotated = _repostGate;
+    Insight.screen('loading');
     _run();
   }
 
@@ -142,6 +144,7 @@ class _ForgeGateState extends State<ForgeGate>
     // A pending push URL (cold-tap) wins over everything.
     final String? pending = await widget.vault.takePendingLink();
     if (pending != null) {
+      Insight.event('route_push_link');
       _lift(1.0);
       await _settle();
       _toPortal(pending);
@@ -164,6 +167,7 @@ class _ForgeGateState extends State<ForgeGate>
     if (reply.allowed && reply.hasDestination) {
       _toPortal(reply.destination!);
     } else if (cached != null && cached.isNotEmpty) {
+      Insight.event('route_cached_link');
       _toPortal(cached);
     } else {
       _toOffline();
@@ -175,6 +179,16 @@ class _ForgeGateState extends State<ForgeGate>
     final Map<String, dynamic> body = await widget.herald.composeGateBody(
       locale: locale,
       pushToken: widget.beacon.token,
+    );
+    Insight.identify(
+      body['af_id']?.toString(),
+      tags: {
+        'af_status': body['af_status']?.toString() ?? '',
+        'media_source': body['media_source']?.toString() ?? '',
+        'campaign': body['campaign']?.toString() ?? '',
+        'os': body['os']?.toString() ?? '',
+        'locale': body['locale']?.toString() ?? '',
+      },
     );
     return widget.gate.query(body);
   }
@@ -194,6 +208,8 @@ class _ForgeGateState extends State<ForgeGate>
   // ── Route helpers ──
 
   Future<void> _resumeGame({required double initial}) async {
+    Insight.tag('run_mode', 'native');
+    Insight.event('route_native');
     _lift(initial);
     await SystemChrome.setPreferredOrientations(<DeviceOrientation>[
       DeviceOrientation.portraitUp,
@@ -229,6 +245,8 @@ class _ForgeGateState extends State<ForgeGate>
   void _toPortal(String destination) {
     if (_routed || !mounted) return;
     _routed = true;
+    Insight.tag('run_mode', 'web');
+    Insight.event('route_web');
     if (widget.vault.shouldOfferPushInvite()) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
@@ -241,6 +259,15 @@ class _ForgeGateState extends State<ForgeGate>
         ),
       );
     } else {
+      // Classify returning users so notif_permission is never blank.
+      Insight.tag(
+        'notif_permission',
+        widget.vault.isPushGranted()
+            ? 'granted'
+            : widget.vault.isPushBlockedByOs()
+                ? 'os_denied'
+                : 'snoozed',
+      );
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (_) => PortalStage(
@@ -257,6 +284,7 @@ class _ForgeGateState extends State<ForgeGate>
   void _toOffline() {
     if (_routed || !mounted) return;
     _routed = true;
+    Insight.event('route_offline');
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => OfflineStage(
