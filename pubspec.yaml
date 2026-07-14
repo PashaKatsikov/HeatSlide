@@ -2,7 +2,7 @@ name: heat_slide
 description: "Heat Slide - reveal volcanic silhouette relics inside a magma world."
 publish_to: 'none'
 
-version: 1.0.1+3
+version: 1.0.1+4
 
 environment:
   sdk: ^3.12.2
